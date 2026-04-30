@@ -1,0 +1,49 @@
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Space+Grotesk:wght@500;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  * {
+    @apply border-white/10;
+  }
+
+  body {
+    @apply min-h-screen bg-grid-fade text-slate-100 antialiased;
+  }
+
+  #root {
+    @apply min-h-screen;
+  }
+
+  a {
+    @apply text-inherit no-underline;
+  }
+}
+
+@layer components {
+  .panel {
+    @apply rounded-2xl border border-white/10 bg-white/5 backdrop-blur-lg;
+  }
+
+  .panel-soft {
+    @apply rounded-xl border border-white/10 bg-white/[0.04];
+  }
+
+  .section-title {
+    @apply text-2xl font-bold text-white md:text-3xl;
+  }
+
+  .muted {
+    @apply text-sm text-slate-300/85;
+  }
+
+  .gradient-line {
+    @apply h-px w-full bg-gradient-to-r from-transparent via-ocean-400/50 to-transparent;
+  }
+}
