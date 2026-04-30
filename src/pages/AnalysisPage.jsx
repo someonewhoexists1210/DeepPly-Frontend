@@ -204,6 +204,9 @@ export default function AnalysisPage() {
         <p className="text-sm text-slate-300">
           Your game is being analyzed. The results will appear here automatically.
         </p>
+        <p className="text-sm text-slate-300">
+          This may take a few minutes.
+        </p>
         <div className="h-2 w-full overflow-hidden rounded-full bg-white/10">
           <div
             className="h-full rounded-full bg-gradient-to-r from-ocean-500 to-ocean-300 transition-all"
