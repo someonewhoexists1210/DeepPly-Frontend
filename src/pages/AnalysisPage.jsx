@@ -32,7 +32,7 @@ export default function AnalysisPage() {
 
   const startAnalysisPipeline = async ({ targetGameId, activeRef }) => {
     setIsRunningAnalysis(true)
-    setAnalysisProgress(8)
+    setAnalysisProgress(0)
 
     const job = await createAnalysisJob({ gameId: targetGameId })
     const jobId = job?.jobId

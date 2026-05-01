@@ -61,12 +61,17 @@ export async function createAnalysisJob(payload)  {
     return normalizeJobCreationPayload(analysisResponse.data)
 }
 
-export async function importGameForAnalysis(payload) {
-  let endpoint
-  if (payload.lichessUrl !== null) {
-    endpoint = API_ENDPOINTS.games.lichessUrlSubmit
-  } else if (payload.pgn !== null) {
-    endpoint = API_ENDPOINTS.games.pgnSubmit
+export async function importGameForAnalysis(payload, mode='url') {
+  let endpoint;
+  switch (mode) {
+    case 'url':
+      endpoint = API_ENDPOINTS.games.lichessUrlSubmit
+      break
+    case 'pgn':
+      endpoint = API_ENDPOINTS.games.pgnSubmit
+      break
+    default:
+      throw new Error('Invalid analysis mode')
   }
 
   if (!endpoint) {

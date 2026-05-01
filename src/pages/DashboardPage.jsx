@@ -371,14 +371,14 @@ export default function DashboardPage() {
 
     setAnalysisError('')
     setIsSubmittingAnalysis(true)
-    setAnalysisProgress(8)
+    setAnalysisProgress(0)
 
     try {
       let result;
       if (lichessUrl) {
-        result = await importGameForAnalysis({lichessUrl})
+        result = await importGameForAnalysis({lichessUrl}, 'url')
       } else {
-        result = await importGameForAnalysis({pgn})
+        result = await importGameForAnalysis({pgn}, 'pgn')
       }
 
       setAnalysisJobId(result.jobId)
