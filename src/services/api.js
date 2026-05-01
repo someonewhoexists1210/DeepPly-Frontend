@@ -87,7 +87,7 @@ export async function importGameForAnalysis(payload, mode='url') {
   if (!Array.isArray(ids)) {
     ids = [ids]
   }
-  return createAnalysisJob({ gameId: ids[0] })
+  return ids[0]
 }
 
 export async function pollAnalysisJob(jobId) {

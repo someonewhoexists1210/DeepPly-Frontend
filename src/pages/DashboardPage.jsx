@@ -13,6 +13,7 @@ import { createAnalysisJob, fetchGames, importGameForAnalysis, pollAnalysisJob }
 const initialAnalysisForm = {
   pgn: '',
   lichessUrl: '',
+  color: 'white',
 }
 
 const MESSAGE_MAP = {
@@ -363,9 +364,19 @@ export default function DashboardPage() {
 
     const pgn = analysisForm.pgn.trim()
     const lichessUrl = analysisForm.lichessUrl.trim()
+    const color = +(analysisForm.color == "white")
 
     if (!pgn && !lichessUrl) {
       setAnalysisError('Paste a PGN or provide a Lichess URL.')
+      return
+    } else if (lichessUrl && !/^https?:\/\/lichess\.org\/[a-zA-Z0-9]+/.test(lichessUrl)) {
+      setAnalysisError('Please provide a valid Lichess game URL.')
+      return
+    } else if (pgn && pgn.split(' ').length < 4) {
+      setAnalysisError('Please provide a valid PGN with at least a few moves.')
+      return
+    } else if (pgn && lichessUrl) {
+      setAnalysisError('Please provide either a PGN or a Lichess URL, not both.')
       return
     }
 
@@ -376,12 +387,13 @@ export default function DashboardPage() {
     try {
       let result;
       if (lichessUrl) {
-        result = await importGameForAnalysis({lichessUrl}, 'url')
+        result = await importGameForAnalysis({ lichessUrl, color }, 'url')
       } else {
-        result = await importGameForAnalysis({pgn}, 'pgn')
+        result = await importGameForAnalysis({ pgn, color }, 'pgn')
       }
 
-      setAnalysisJobId(result.jobId)
+      setTimeout(() =>  window.location.href = `/analysis/${result}`, 500)
+     
     } catch (er) {
       console.error(er)
       setIsSubmittingAnalysis(false)
@@ -539,6 +551,46 @@ export default function DashboardPage() {
               className="w-full rounded-lg border border-white/15 bg-night-900/60 px-3 py-2 text-sm text-white placeholder:text-slate-400 focus:border-ocean-400 focus:outline-none focus:ring-2 focus:ring-ocean-500/40"
               disabled={isAnalyzing}
             />
+          </div>
+
+          <div className="space-y-2">
+            <p className="text-sm font-semibold text-slate-200">Your side</p>
+            <div className="grid grid-cols-2 gap-2 rounded-xl border border-white/10 bg-white/[0.03] p-1">
+              <button
+                type="button"
+                onClick={() =>
+                  setAnalysisForm((current) => ({
+                    ...current,
+                    color: 'white',
+                  }))
+                }
+                className={`rounded-lg px-3 py-2 text-sm font-semibold transition ${
+                  analysisForm.color === 'white'
+                    ? 'bg-ocean-500/25 text-ocean-100 ring-1 ring-ocean-300/40'
+                    : 'text-slate-300 hover:bg-white/5 hover:text-white'
+                }`}
+                disabled={isAnalyzing}
+              >
+                White
+              </button>
+              <button
+                type="button"
+                onClick={() =>
+                  setAnalysisForm((current) => ({
+                    ...current,
+                    color: 'black',
+                  }))
+                }
+                className={`rounded-lg px-3 py-2 text-sm font-semibold transition ${
+                  analysisForm.color === 'black'
+                    ? 'bg-slate-100 text-slate-950 ring-1 ring-slate-200/60'
+                    : 'text-slate-300 hover:bg-white/5 hover:text-white'
+                }`}
+                disabled={isAnalyzing}
+              >
+                Black
+              </button>
+            </div>
           </div>
 
           {analysisError ? (
