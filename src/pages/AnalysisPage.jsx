@@ -1,11 +1,11 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
-import { Chess } from 'chess.js'
 import AnalysisBoard from '../components/chess/AnalysisBoard'
 import Button from '../components/ui/Button'
 import Card from '../components/ui/Card'
 import StatusPill from '../components/ui/StatusPill'
 import { createAnalysisJob, fetchGameById, pollAnalysisJob } from '../services/api'
+import { useGameAnalysis } from '../hooks/useStockfish'
 
 function formatDate(value) {
   return new Date(value).toLocaleDateString(undefined, {
@@ -24,6 +24,20 @@ export default function AnalysisPage() {
   const [analysisProgress, setAnalysisProgress] = useState(0)
   const [moveIndex, setMoveIndex] = useState(0)
   const [moveCount, setMoveCount] = useState(0)
+  const [depth, setDepth] = useState(16);
+  const [multiPV, setMultiPV] = useState(2);
+  const [moves, setMoves] = useState([])
+  const { results, progress, total, isRunning, isReady, start, cancel } = useGameAnalysis({
+    moves,
+    depth,
+    multiPV,
+  })
+
+  useEffect(() => {
+    return () => {
+      cancel()
+    }
+  }, [cancel])
 
   const isAnalyzed = (value) =>
     value?.analysed === true ||
@@ -34,7 +48,9 @@ export default function AnalysisPage() {
     setIsRunningAnalysis(true)
     setAnalysisProgress(0)
 
-    const job = await createAnalysisJob({ gameId: targetGameId })
+    const stockfishEvaluation = await start()
+
+    const job = await createAnalysisJob({ gameId: targetGameId, stockfishEvaluation })
     const jobId = job?.jobId
 
     if (!jobId) {
@@ -75,7 +91,7 @@ export default function AnalysisPage() {
     }
   }
 
-  useEffect(() => {
+  useEffect(async () => {
     const activeRef = { active: true }
 
     const loadGame = async () => {
@@ -97,6 +113,7 @@ export default function AnalysisPage() {
           return
         }
 
+        setMoves(response?.moves || [])
         await startAnalysisPipeline({ targetGameId: response?.id ?? gameId, activeRef })
       } catch {
         if (activeRef.active) {
