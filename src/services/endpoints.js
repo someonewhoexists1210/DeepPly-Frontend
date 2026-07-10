@@ -7,18 +7,18 @@ export const API_ENDPOINTS = {
     refresh: `${baseUrl}/api/auth/token/refresh/`,
   },
   user: {
-    profile: `${baseUrl}/api/profile`,
+    profile: `${baseUrl}/api/profile/`,
     setLichessSession: `${baseUrl}/api/import/lichess/set_session`,
-    linkLichess: `${baseUrl}/api/import/lichess/login`,
-    linkChessCom: `${baseUrl}/api/import/chesscom/import`    ,
+    linkLichess: `${baseUrl}/api/import/lichess/login/`,
+    linkChessCom: `${baseUrl}/api/import/chesscom/import/`    ,
   },
   games: {
-    list: `${baseUrl}/api/games`,
-    byId: (gameId) => `${baseUrl}/api/game/${gameId}`,
-    lichessUrlSubmit: `${baseUrl}/api/import/lichess/url`,
-    pgnSubmit: `${baseUrl}/api/import/pgn`,
+    list: `${baseUrl}/api/games/`,
+    byId: (gameId) => `${baseUrl}/api/game/${gameId}/`,
+    lichessUrlSubmit: `${baseUrl}/api/import/lichess/url/`,
+    pgnSubmit: `${baseUrl}/api/import/pgn/`,
     analyze: `${baseUrl}/api/analysis/`,
-    analysisStatus: (jobId) => `${baseUrl}/api/analysis/status/${jobId}`,
+    analysisStatus: (jobId) => `${baseUrl}/api/analysis/status/${jobId}/`,
   },
 
 }

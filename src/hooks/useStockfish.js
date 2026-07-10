@@ -1,4 +1,5 @@
 import { useEffect, useRef, useCallback, useState } from "react";
+import { Chess } from "chess.js"
 
 const INT16_MAX = 32767;
 
@@ -35,13 +36,16 @@ function parseMultiPVIndex(infoLine) {
 
 export function useGameAnalysis({
   moves = [],
-  depth = 20,
-  multiPV = 1,
+  depth = 12,
+  multiPV = 2,
   startFen = null,
 }) {
   const workerRef = useRef(null);
   const cancelledRef = useRef(false);
+  const runningRef = useRef(false);
   const resolveRef = useRef(null);
+  const readyResolveRef = useRef(null);
+  const readyPromiseRef = useRef(null);
   const pvBucketRef = useRef({});
 
   const [isReady, setIsReady] = useState(false);
@@ -50,6 +54,10 @@ export function useGameAnalysis({
   const [results, setResults] = useState([]);
 
   useEffect(() => {
+    readyPromiseRef.current = new Promise((resolve) => {
+      readyResolveRef.current = resolve;
+    });
+
     const worker = new Worker("/stockfish/stockfish.js");
     workerRef.current = worker;
 
@@ -58,6 +66,13 @@ export function useGameAnalysis({
 
       if (line === "uciok") {
         setIsReady(true);
+        readyResolveRef.current?.();
+        readyResolveRef.current = null;
+      }
+
+      if (line === "readyok") {
+        readyResolveRef.current?.();
+        readyResolveRef.current = null;
       }
 
       if (line.startsWith("info") && line.includes(" pv ")) {
@@ -81,48 +96,67 @@ export function useGameAnalysis({
     };
   }, []);
 
+
+
   const send = useCallback((cmd) => {
     workerRef.current?.postMessage(cmd);
   }, []);
 
+  const waitForReady = useCallback(() => {
+    return new Promise((resolve) => {
+      readyResolveRef.current = resolve;
+      send("isready");
+    });
+  }, [send]);
+
   const analyzePosition = useCallback(
-    (movesUpTo) => {
+    (fen) => {
       return new Promise((resolve) => {
         pvBucketRef.current = {};
         resolveRef.current = resolve;
 
-        send("ucinewgame");
-        send("isready");
-
-        const posCmd = startFen
-          ? `position fen ${startFen}` +
-            (movesUpTo.length ? ` moves ${movesUpTo.join(" ")}` : "")
-          : `position startpos` +
-            (movesUpTo.length ? ` moves ${movesUpTo.join(" ")}` : "");
+        const posCmd = `position fen ${fen}`;
 
         send(posCmd);
-        send(`setoption name MultiPV value ${multiPV}`);
         send(`go depth ${depth}`);
       });
     },
     [send, depth, multiPV, startFen]
   );
 
-  const start = useCallback(async () => {
-    if (!isReady || isRunning || moves.length === 0) return;
+  const start = useCallback(async (movesOverride = moves) => {
+    const movesToAnalyze = Array.isArray(movesOverride) ? movesOverride : [];
+
+    if (runningRef.current || movesToAnalyze.length === 0) return [];
+
+    send(`setoption name MultiPV value ${multiPV}`);
+    send("setoption name Hash value 128");
+    // send("setoption name Threads value 4");
+    send("ucinewgame");
+
+    await waitForReady();
 
     cancelledRef.current = false;
+    runningRef.current = true;
     setIsRunning(true);
     setProgress(0);
     setResults([]);
 
     const allResults = [];
+    const times = [];
+    const chess = new Chess();
 
-    for (let i = 0; i < moves.length; i++) {
+    for (let i = 0; i < movesToAnalyze.length; i++) {
+      var startTime = performance.now();
       if (cancelledRef.current) break;
 
-      const movesUpTo = moves.slice(0, i + 1);
-      const rawPVs = await analyzePosition(movesUpTo);
+      // chess.js accepts SAN, but the UCI engine needs long algebraic (e2e4).
+      const applied = chess.move(movesToAnalyze[i]);
+      if (!applied) break;
+
+      const fen = chess.fen()
+
+      const rawPVs = await analyzePosition(fen);
 
       const movePVs = [];
       for (let pv = 1; pv <= multiPV; pv++) {
@@ -134,21 +168,28 @@ export function useGameAnalysis({
 
         movePVs.push({
           evaluation,
-          pv: parsePV(line),
+          line: parsePV(line),
         });
+        
+        console.log(`Analysed move ${i + 1}/${movesToAnalyze.length}`);
       }
 
-      allResults.push(movePVs);
+      var endTime = performance.now();
+      times.push(endTime - startTime);
+      allResults.push({ fen: chess.fen(), move: movesToAnalyze[i], index: i, variations: movePVs });
       setResults([...allResults]);
       setProgress(i + 1);
     }
+    console.log(times)
 
+    runningRef.current = false;
     setIsRunning(false);
     return allResults;
-  }, [isReady, isRunning, moves, analyzePosition, multiPV]);
+  }, [moves, analyzePosition, multiPV, waitForReady]);
 
   const cancel = useCallback(() => {
     cancelledRef.current = true;
+    runningRef.current = false;
     send("stop");
   }, [send]);
 

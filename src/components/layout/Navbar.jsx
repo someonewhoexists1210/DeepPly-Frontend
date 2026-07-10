@@ -1,4 +1,4 @@
-import { Link, NavLink, useNavigate } from 'react-router-dom'
+import { Link, NavLink } from 'react-router-dom'
 import useAuth from '../../hooks/useAuth'
 import { logout } from '../../services/auth'
 import Button from '../ui/Button'
@@ -11,12 +11,10 @@ const navLinkClass = ({ isActive }) =>
   }`
 
 export default function Navbar() {
-  const navigate = useNavigate()
   const { isAuthed, username } = useAuth()
 
   const handleLogout = () => {
     logout()
-    navigate('/login')
   }
 
   return (
@@ -51,7 +49,7 @@ export default function Navbar() {
               <span className="hidden text-sm text-slate-300 sm:inline">
                 Signed in as <span className="font-semibold text-white">{username}</span>
               </span>
-              <Button variant="ghost" onClick={handleLogout}>
+              <Button as={Link} to="/login" variant="ghost" onClick={handleLogout}>
                 Logout
               </Button>
             </>

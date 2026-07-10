@@ -478,7 +478,7 @@ export default function DashboardPage() {
           <div className="grid gap-4">
             {sortedGames.map((game) => (
               <Card
-                key={game.id}
+                key={game.public_id}
                   className="flex flex-col gap-4 p-5 lg:flex-row lg:items-center lg:justify-between"
               >
                   <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-5">
@@ -499,7 +499,7 @@ export default function DashboardPage() {
                   </div>
                 </div>
 
-                <Button as={Link} to={`/analysis/${game.id}`} className="md:min-w-36">
+                <Button as={Link} to={`/analysis/${game.public_id}`} className="md:min-w-36">
                    {game.analysed ? "Open Analysis" : "Analyse Game"}
                 </Button>
               </Card>

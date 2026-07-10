@@ -24,11 +24,10 @@ export default function AnalysisPage() {
   const [analysisProgress, setAnalysisProgress] = useState(0)
   const [moveIndex, setMoveIndex] = useState(0)
   const [moveCount, setMoveCount] = useState(0)
-  const [depth, setDepth] = useState(16);
-  const [multiPV, setMultiPV] = useState(2);
-  const [moves, setMoves] = useState([])
+  const [depth, setDepth] = useState(16)
+  const [multiPV, setMultiPV] = useState(2)
   const { results, progress, total, isRunning, isReady, start, cancel } = useGameAnalysis({
-    moves,
+    moves: game?.moves || [],
     depth,
     multiPV,
   })
@@ -44,13 +43,14 @@ export default function AnalysisPage() {
     value?.analyzed === true ||
     String(value?.analysis_status || value?.status || '').toLowerCase() === 'completed'
 
-  const startAnalysisPipeline = async ({ targetGameId, activeRef }) => {
+  const startAnalysisPipeline = async ({ targetGameId, movesToAnalyze, activeRef }) => {
     setIsRunningAnalysis(true)
     setAnalysisProgress(0)
 
-    const stockfishEvaluation = await start()
+    const stockfishEvaluation = await start(movesToAnalyze)
+    console.log(stockfishEvaluation)
 
-    const job = await createAnalysisJob({ gameId: targetGameId, stockfishEvaluation })
+    const job = await createAnalysisJob({ gameId: targetGameId, positions: stockfishEvaluation })
     const jobId = job?.jobId
 
     if (!jobId) {
@@ -91,7 +91,7 @@ export default function AnalysisPage() {
     }
   }
 
-  useEffect(async () => {
+  useEffect(() => {
     const activeRef = { active: true }
 
     const loadGame = async () => {
@@ -113,8 +113,11 @@ export default function AnalysisPage() {
           return
         }
 
-        setMoves(response?.moves || [])
-        await startAnalysisPipeline({ targetGameId: response?.id ?? gameId, activeRef })
+        await startAnalysisPipeline({
+          targetGameId: response?.id ?? gameId,
+          movesToAnalyze: response?.moves || [],
+          activeRef,
+        })
       } catch {
         if (activeRef.active) {
           setError('Unable to load game analysis.')

@@ -7,10 +7,10 @@ const styles = {
 export default function StatusPill({ result }) {
   let normalized = "draw"
   if (typeof result == 'number'){
-    if (result == 1) {
+    if (result == 2) {
         normalized = 'win'
     }
-    else if (result == 0.5) {
+    else if (result == 1) {
         normalized = 'draw'
     }
     else if (result == 0) {

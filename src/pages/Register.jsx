@@ -46,7 +46,7 @@ export default function RegisterPage() {
       username: form.username.trim() ? '' : 'Username is required.',
       email: form.email.trim() ? '' : 'Email is required.',
       password:
-        form.password.length >= 6 ? '' : 'Password must be at least 6 characters.',
+        form.password.length >= 8 ? '' : 'Password must be at least 8 characters.',
       confirmPassword:
         form.confirmPassword === form.password ? '' : 'Passwords do not match.',
       generic: '',
@@ -113,7 +113,7 @@ export default function RegisterPage() {
             type="password"
             value={form.password}
             onChange={updateField}
-            placeholder="Minimum 6 characters"
+            placeholder="Minimum 8 characters"
             autoComplete="new-password"
             error={errors.password}
           />
