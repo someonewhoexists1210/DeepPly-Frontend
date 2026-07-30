@@ -19,6 +19,7 @@ export const API_ENDPOINTS = {
     pgnSubmit: `${baseUrl}/api/import/pgn/`,
     analyze: `${baseUrl}/api/analysis/`,
     analysisStatus: (jobId) => `${baseUrl}/api/analysis/status/${jobId}/`,
+    fetchCachedEvals: `${baseUrl}/api/analysis/cached_evals/`
   },
 
 }

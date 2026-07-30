@@ -4,8 +4,9 @@ import AnalysisBoard from '../components/chess/AnalysisBoard'
 import Button from '../components/ui/Button'
 import Card from '../components/ui/Card'
 import StatusPill from '../components/ui/StatusPill'
-import { createAnalysisJob, fetchGameById, pollAnalysisJob } from '../services/api'
+import { createAnalysisJob, fetchGameById, pollAnalysisJob, fetchCachedPositions } from '../services/api'
 import { useGameAnalysis } from '../hooks/useStockfish'
+import { Chess } from "chess.js"
 
 function formatDate(value) {
   return new Date(value).toLocaleDateString(undefined, {
@@ -38,6 +39,19 @@ export default function AnalysisPage() {
     }
   }, [cancel])
 
+  const serializeMoves = (mvs) => {
+    const chess = new Chess()
+    return mvs.map((mv, index) => {
+      chess.move(mv)
+      return {
+        index,
+        move: mv,
+        fen: chess.fen(),
+        variations: []
+      }
+    })
+  }
+
   const isAnalyzed = (value) =>
     value?.analysed === true ||
     value?.analyzed === true ||
@@ -47,10 +61,30 @@ export default function AnalysisPage() {
     setIsRunningAnalysis(true)
     setAnalysisProgress(0)
 
-    const stockfishEvaluation = await start(movesToAnalyze)
+    const serializedMoves = serializeMoves(movesToAnalyze)
+    console.log("Serialized moves for analysis:", serializedMoves)
+    const cachedEvalsResponse = await fetchCachedPositions({moves: serializedMoves })
+
+    const filteredMovesToAnalyze = cachedEvalsResponse.filter((position) => {
+      if (position?.variations?.length > 0) {
+        return false
+      }
+      return true
+    })
+
+    var cachedCount = serializedMoves.length - filteredMovesToAnalyze.length
+    setAnalysisProgress(10)
+
+    const stockfishEvaluation = await start(filteredMovesToAnalyze, setAnalysisProgress)
+    console.log("Stockfish evaluation complete. Starting analysis job...")
     console.log(stockfishEvaluation)
 
-    const job = await createAnalysisJob({ gameId: targetGameId, positions: stockfishEvaluation })
+    const mergedMoves = serializedMoves.map(serializedMove => {
+      const stockfishMove = stockfishEvaluation.find(sfMove => sfMove.index === serializedMove.index)
+      return stockfishMove || serializedMove
+    })
+
+    const job = await createAnalysisJob({ gameId: targetGameId, positions: mergedMoves, depth: depth})
     const jobId = job?.jobId
 
     if (!jobId) {
@@ -65,10 +99,10 @@ export default function AnalysisPage() {
       }
 
       if (typeof result.progress === 'number') {
-        setAnalysisProgress(result.progress)
+        setAnalysisProgress(60 + result.progress)
       }
 
-      if (result.status === 'completed') {
+      if (result.status === 'success') {
         const completedGameId = result.gameId ?? targetGameId
         const analyzedGame = await fetchGameById(completedGameId)
 
@@ -81,9 +115,10 @@ export default function AnalysisPage() {
         return
       }
 
-      if (result.status === 'failed') {
+      if (result.status === 'failed' || result.status === 'invalid task id') {
         throw new Error(result.message || 'Analysis failed')
       }
+      
 
       await new Promise((resolve) => {
         window.setTimeout(resolve, 1500)

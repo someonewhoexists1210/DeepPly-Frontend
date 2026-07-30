@@ -36,7 +36,7 @@ function parseMultiPVIndex(infoLine) {
 
 export function useGameAnalysis({
   moves = [],
-  depth = 12,
+  depth = 14,
   multiPV = 2,
   startFen = null,
 }) {
@@ -124,7 +124,7 @@ export function useGameAnalysis({
     [send, depth, multiPV, startFen]
   );
 
-  const start = useCallback(async (movesOverride = moves) => {
+  const start = useCallback(async (movesOverride = moves, perMoveCallback) => {
     const movesToAnalyze = Array.isArray(movesOverride) ? movesOverride : [];
 
     if (runningRef.current || movesToAnalyze.length === 0) return [];
@@ -142,21 +142,25 @@ export function useGameAnalysis({
     setProgress(0);
     setResults([]);
 
-    const allResults = [];
     const times = [];
+    const engineTimes = [];
     const chess = new Chess();
 
     for (let i = 0; i < movesToAnalyze.length; i++) {
+      if (movesToAnalyze[i].variations?.length > 0) continue;
+
       var startTime = performance.now();
       if (cancelledRef.current) break;
 
+
       // chess.js accepts SAN, but the UCI engine needs long algebraic (e2e4).
-      const applied = chess.move(movesToAnalyze[i]);
+      console.log(movesToAnalyze[i])
+      const applied = chess.move(movesToAnalyze[i].move);
       if (!applied) break;
 
-      const fen = chess.fen()
-
-      const rawPVs = await analyzePosition(fen);
+      console.log(movesToAnalyze[i].fen)
+      const rawPVs = await analyzePosition(movesToAnalyze[i].fen);
+      var engineTime = performance.now() - startTime;
 
       const movePVs = [];
       for (let pv = 1; pv <= multiPV; pv++) {
@@ -166,25 +170,30 @@ export function useGameAnalysis({
         const evaluation = parseScore(line);
         if (!evaluation) continue;
 
-        movePVs.push({
+        movesToAnalyze[i].variations.push({
           evaluation,
           line: parsePV(line),
         });
         
-        console.log(`Analysed move ${i + 1}/${movesToAnalyze.length}`);
       }
 
       var endTime = performance.now();
       times.push(endTime - startTime);
-      allResults.push({ fen: chess.fen(), move: movesToAnalyze[i], index: i, variations: movePVs });
-      setResults([...allResults]);
+      engineTimes.push(engineTime);
+
+      setResults([...movesToAnalyze]);
       setProgress(i + 1);
+      perMoveCallback?.(10 + Math.floor(((i + 1) / movesToAnalyze.length) * 50));
+
+      console.log(`Analyzed move ${i + 1}/${movesToAnalyze.length}: ${movesToAnalyze[i]} in ${endTime - startTime} ms (engine time: ${engineTime} ms)`);
     }
-    console.log(times)
+
+    console.log("Average move time:", times.reduce((a, b) => a + b, 0) / times.length)
+    console.log("Average engine time:", engineTimes.reduce((a, b) => a + b, 0) / engineTimes.length)
 
     runningRef.current = false;
     setIsRunning(false);
-    return allResults;
+    return movesToAnalyze;
   }, [moves, analyzePosition, multiPV, waitForReady]);
 
   const cancel = useCallback(() => {

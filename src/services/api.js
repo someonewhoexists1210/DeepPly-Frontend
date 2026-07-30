@@ -94,3 +94,8 @@ export async function pollAnalysisJob(jobId) {
   const response = await http.get(API_ENDPOINTS.games.analysisStatus(jobId))
   return normalizeJobStatusPayload(response.data)
 }
+
+export async function fetchCachedPositions(payload){
+  const response = await http.post(API_ENDPOINTS.games.fetchCachedEvals, payload)
+  return response.data
+}
