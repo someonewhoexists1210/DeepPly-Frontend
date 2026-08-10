@@ -42,11 +42,12 @@ export default function AnalysisPage() {
   const serializeMoves = (mvs) => {
     const chess = new Chess()
     return mvs.map((mv, index) => {
+      var fen = chess.fen()
       chess.move(mv)
       return {
         index,
         move: mv,
-        fen: chess.fen(),
+        fen,
         variations: []
       }
     })
@@ -62,9 +63,8 @@ export default function AnalysisPage() {
     setAnalysisProgress(0)
 
     const serializedMoves = serializeMoves(movesToAnalyze)
-    console.log("Serialized moves for analysis:", serializedMoves)
     const cachedEvalsResponse = await fetchCachedPositions({moves: serializedMoves })
-
+    
     const filteredMovesToAnalyze = cachedEvalsResponse.filter((position) => {
       if (position?.variations?.length > 0) {
         return false
@@ -76,12 +76,10 @@ export default function AnalysisPage() {
     setAnalysisProgress(10)
 
     const stockfishEvaluation = await start(filteredMovesToAnalyze, setAnalysisProgress)
-    console.log("Stockfish evaluation complete. Starting analysis job...")
-    console.log(stockfishEvaluation)
 
     const mergedMoves = serializedMoves.map(serializedMove => {
-      const stockfishMove = stockfishEvaluation.find(sfMove => sfMove.index === serializedMove.index)
-      return stockfishMove || serializedMove
+      const cached = cachedEvalsResponse.find(sfMove => sfMove.index === serializedMove.index)
+      return cached || stockfishEvaluation.find(sfMove => sfMove.index === serializedMove.index) || serializedMove
     })
 
     const job = await createAnalysisJob({ gameId: targetGameId, positions: mergedMoves, depth: depth})

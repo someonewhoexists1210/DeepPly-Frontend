@@ -200,7 +200,7 @@ export default function DashboardPage() {
 
     return games.filter((game) => {
       const searchable = [
-        game.opponent,
+        game.opponent_name || 'Unknown Opponent',
         game.result,
         formatDate(game.date),
         game.color ? 'white' : 'black',
@@ -223,11 +223,11 @@ export default function DashboardPage() {
         return list.sort((a, b) => new Date(b.date) - new Date(a.date))
       case 'opponent-asc':
         return list.sort((a, b) =>
-          (a.opponent || '').localeCompare(b.opponent || '')
+          (a.opponent_name || '').localeCompare(b.opponent_name || '')
         )
       case 'opponent-desc':
         return list.sort((a, b) =>
-          (b.opponent || '').localeCompare(a.opponent || '')
+          (b.opponent_name || '').localeCompare(a.opponent_name || '')
         )
       default:
         return list
@@ -487,7 +487,7 @@ export default function DashboardPage() {
                     <div className="space-y-2">
                       <div className="flex flex-wrap items-center gap-2">
                         <p className="text-lg font-semibold text-white">
-                          vs {game.opponent}
+                          vs {game.opponent_name || 'Unknown Opponent'}
                         </p>
                         <StatusPill result={game.result} />
                         <ColorBadge color={game.color} />

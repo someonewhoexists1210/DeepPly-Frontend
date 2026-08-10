@@ -36,7 +36,7 @@ function parseMultiPVIndex(infoLine) {
 
 export function useGameAnalysis({
   moves = [],
-  depth = 14,
+  depth = 16,
   multiPV = 2,
   startFen = null,
 }) {
@@ -144,27 +144,21 @@ export function useGameAnalysis({
 
     const times = [];
     const engineTimes = [];
-    const chess = new Chess();
 
     for (let i = 0; i < movesToAnalyze.length; i++) {
       if (movesToAnalyze[i].variations?.length > 0) continue;
 
       var startTime = performance.now();
       if (cancelledRef.current) break;
+            
+      const rawPVs = await analyzePosition(movesToAnalyze[i].fen);    
 
-
-      // chess.js accepts SAN, but the UCI engine needs long algebraic (e2e4).
-      console.log(movesToAnalyze[i])
-      const applied = chess.move(movesToAnalyze[i].move);
-      if (!applied) break;
-
-      console.log(movesToAnalyze[i].fen)
-      const rawPVs = await analyzePosition(movesToAnalyze[i].fen);
       var engineTime = performance.now() - startTime;
 
       const movePVs = [];
       for (let pv = 1; pv <= multiPV; pv++) {
         const line = rawPVs[pv];
+
         if (!line) continue;
 
         const evaluation = parseScore(line);
@@ -185,11 +179,11 @@ export function useGameAnalysis({
       setProgress(i + 1);
       perMoveCallback?.(10 + Math.floor(((i + 1) / movesToAnalyze.length) * 50));
 
-      console.log(`Analyzed move ${i + 1}/${movesToAnalyze.length}: ${movesToAnalyze[i]} in ${endTime - startTime} ms (engine time: ${engineTime} ms)`);
+      // console.log(`Analyzed move ${i + 1}/${movesToAnalyze.length}: ${movesToAnalyze[i]} in ${endTime - startTime} ms (engine time: ${engineTime} ms)`);
     }
 
-    console.log("Average move time:", times.reduce((a, b) => a + b, 0) / times.length)
-    console.log("Average engine time:", engineTimes.reduce((a, b) => a + b, 0) / engineTimes.length)
+    // console.log("Average move time:", times.reduce((a, b) => a + b, 0) / times.length)
+    // console.log("Average engine time:", engineTimes.reduce((a, b) => a + b, 0) / engineTimes.length)
 
     runningRef.current = false;
     setIsRunning(false);
