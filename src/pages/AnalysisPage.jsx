@@ -242,6 +242,10 @@ export default function AnalysisPage() {
                 />
               </div>
               <p className="text-xs text-slate-300">Analyzing game... {analysisProgress}%</p>
+              <p className="text-xs text-slate-400 flex items-center gap-2">
+                <span className="inline-block h-2 w-2 rounded-full bg-white/80 animate-pulse" />
+                Please wait — don't exit the browser
+              </p>
             </div>
       </Card>
     )
