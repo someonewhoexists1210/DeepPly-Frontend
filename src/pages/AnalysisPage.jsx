@@ -192,10 +192,10 @@ export default function AnalysisPage() {
         let exp = obj?.explanation ?? null;
         let moveNum = obj?.ply_number ?? null;
         let mistake = obj?.mistake ?? null;
-        if (typeof exp !== 'string' || !exp.trim() || !Number.isFinite(moveNum) || !mistake) {
+        if (typeof exp !== 'string' || !exp.trim() || !Number.isFinite(moveNum)) {
           return
         }
-        map.set(Number(moveNum), exp.trim())
+        map.set(Number(moveNum), { explanation: exp.trim(), mistake })
       })
     }
 
@@ -226,6 +226,7 @@ export default function AnalysisPage() {
         ply,
         san: moves[ply - 1],
         hasInsight: Boolean(insightForMove(ply)),
+        mistake: insightForMove(ply)?.mistake || null,
       })
     }
 
@@ -367,11 +368,11 @@ export default function AnalysisPage() {
                         ? 'opacity-65'
                         : 'opacity-90'
 
-                  const toneClass = entry.hasInsight
+                  const toneClass = entry.mistake
                     ? 'border-amber-400/45 bg-amber-500/20 text-amber-200'
                     : 'border-white/15 bg-white/[0.03] text-slate-200'
 
-                  const activeClass = entry.hasInsight
+                  const activeClass = entry.mistake
                     ? 'ring-2 ring-amber-300/40'
                     : 'ring-2 ring-ocean-300/45 bg-ocean-500/25 text-ocean-100'
 
@@ -394,7 +395,7 @@ export default function AnalysisPage() {
             <div className="space-y-2">
               <p className="text-xs uppercase tracking-[0.2em] text-slate-400">Move Insight</p>
               <div className="rounded-lg border border-white/10 bg-white/[0.03] p-4 text-sm text-slate-200">
-                {currentInsight || 'No specific insight is available for this move.'}
+                {currentInsight.explanation || 'No specific insight is available for this move.'}
               </div>
             </div>
           </Card>
