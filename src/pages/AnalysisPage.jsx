@@ -191,7 +191,8 @@ export default function AnalysisPage() {
       perPosition.forEach((obj) => {
         let exp = obj?.explanation ?? null;
         let moveNum = obj?.ply_number ?? null;
-        if (typeof exp !== 'string' || !exp.trim() || !Number.isFinite(moveNum)) {
+        let mistake = obj?.mistake ?? null;
+        if (typeof exp !== 'string' || !exp.trim() || !Number.isFinite(moveNum) || !mistake) {
           return
         }
         map.set(Number(moveNum), exp.trim())
