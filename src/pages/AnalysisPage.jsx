@@ -395,7 +395,7 @@ export default function AnalysisPage() {
             <div className="space-y-2">
               <p className="text-xs uppercase tracking-[0.2em] text-slate-400">Move Insight</p>
               <div className="rounded-lg border border-white/10 bg-white/[0.03] p-4 text-sm text-slate-200">
-                {currentInsight.explanation || 'No specific insight is available for this move.'}
+                {currentInsight?.explanation || 'No specific insight is available for this move.'}
               </div>
             </div>
           </Card>
