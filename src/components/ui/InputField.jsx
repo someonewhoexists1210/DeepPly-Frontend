@@ -9,8 +9,8 @@ export default function InputField({
   error,
 }) {
   return (
-    <div className="space-y-2">
-      <label htmlFor={id} className="text-sm font-medium text-slate-200">
+    <div className="space-y-1.5">
+      <label htmlFor={id} className="block text-sm font-medium text-zinc-300">
         {label}
       </label>
       <input
@@ -21,11 +21,11 @@ export default function InputField({
         onChange={onChange}
         placeholder={placeholder}
         autoComplete={autoComplete}
-        className={`w-full rounded-lg border bg-night-900/60 px-3 py-2.5 text-sm text-white placeholder:text-slate-400 focus:border-ocean-400 focus:outline-none focus:ring-2 focus:ring-ocean-500/40 ${
-          error ? 'border-rose-400/70' : 'border-white/15'
+        className={`w-full rounded-md border bg-zinc-950 px-3 py-2 text-sm text-zinc-100 placeholder:text-zinc-600 focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500 ${
+          error ? 'border-rose-800' : 'border-zinc-700'
         }`}
       />
-      {error ? <p className="text-xs text-rose-300">{error}</p> : null}
+      {error ? <p className="text-xs text-rose-400">{error}</p> : null}
     </div>
   )
 }

@@ -61,17 +61,13 @@ function ColorBadge({ color }) {
 
   return (
     <span
-      className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-semibold uppercase tracking-wide ${
-        color
-          ? 'border-slate-300/40 bg-slate-200/15 text-slate-100'
-          : 'border-slate-500/40 bg-slate-800/40 text-slate-300'
-      }`}
+      className={`inline-flex items-center gap-1.5 rounded-md border border-zinc-700 bg-zinc-800 px-2 py-0.5 text-xs font-medium text-zinc-300`}
     >
       <span
-        className={`h-2.5 w-2.5 rounded-full border ${
+        className={`h-2 w-2 rounded-full ${
           color
-            ? 'border-slate-200 bg-white'
-            : 'border-slate-500 bg-slate-900'
+            ? 'bg-zinc-100'
+            : 'bg-zinc-950 ring-1 ring-zinc-600'
         }`}
       />
       {label}
@@ -112,8 +108,8 @@ function formatTimeControl(value) {
 
 function TimeControlBadge({ timeControl }) {
   return (
-    <span className="inline-flex items-center rounded-full border border-ocean-400/35 bg-ocean-500/15 px-2.5 py-1 text-xs font-semibold uppercase tracking-wide text-ocean-200">
-      TC {formatTimeControl(timeControl)}
+    <span className="inline-flex items-center rounded-full border border-zinc-700 bg-zinc-800 px-2 py-0.5 text-xs font-medium text-zinx-400">
+      {formatTimeControl(timeControl)}
     </span>
   )
 }
@@ -147,7 +143,7 @@ function TimeControlBadge({ timeControl }) {
     }, [game])
 
     return (
-      <div className="mx-auto w-fit rounded-lg border border-white/10 bg-white/[0.03] p-2">
+      <div className="mx-auto w-fit rounded-md border border-zinc-800 bg-zinc-950 p-1.5">
         <Chessboard
           id={`dashboard-last-position-${game.id}`}
           boardOrientation={color}
@@ -403,32 +399,29 @@ export default function DashboardPage() {
   }
 
   return (
-    <div className="space-y-8">
-      <section className="panel p-6 md:p-8">
-        <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+    <div className="space-y-6">
+      <div>
+        <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between border-b border-zinc-800 pb-5">
           <div>
-            <h1 className="text-3xl font-bold text-white">Your Dashboard</h1>
-            <p className="mt-2 text-slate-300">
-              Track recent matches and dive into move-by-move strategic analysis.
+            <h1 className="text-2xl font-semibold text-white">Games</h1>
+            <p className="mt-1 text-sm text-zinx-400">
+              Look at your recent matches.
             </p>
           </div>
 
-          <Button variant="secondary" className="w-full md:w-auto" onClick={handleOpenModal}>
+          <Button className="w-full md:w-auto" onClick={handleOpenModal}>
             Analyze New Game
           </Button>
         </div>
-      </section>
+      </div>
 
       <section className="space-y-4">
-        <div className="flex items-center justify-between">
-          <h2 className="section-title text-2xl">Recent Games</h2>
-        </div>
-        <div className="flex flex-col gap-3 rounded-2xl border border-white/10 bg-white/[0.03] p-3 shadow-deep lg:flex-row lg:items-center lg:gap-4">
+        <div className="flex flex-col gap-3 lg:flex-row lg:justify-between lg:items-center lg:gap-4">
           <div className="flex flex-wrap gap-2 lg:flex-none">
             {sortOptions.map((option) => (
               <Button
                 key={option.key}
-                variant={sortBy === option.key ? 'secondary' : 'ghost'}
+                className='flex flex-wrap gap-1 rounded-md border border-zinc-800 bg-zinc-900 p-1'
                 onClick={() => setSortBy(option.key)}
               >
                 {option.label}
@@ -436,41 +429,37 @@ export default function DashboardPage() {
             ))}
           </div>
 
-          <div className="flex-1 lg:flex lg:justify-end">
-            <label className="relative block w-full lg:max-w-md">
-              <span className="sr-only">Search games</span>
-              <svg
-                aria-hidden="true"
-                viewBox="0 0 24 24"
-                className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              >
-                <circle cx="11" cy="11" r="7" />
-                <path d="m20 20-3.5-3.5" />
-              </svg>
-              <input
-                type="text"
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Search opponent, result, color, or time control"
-                className="w-full rounded-full border border-white/12 bg-night-950/70 py-2.5 pl-10 pr-4 text-sm text-white shadow-inner shadow-black/20 outline-none transition placeholder:text-slate-500 focus:border-ocean-400 focus:ring-2 focus:ring-ocean-500/30"
-              />
-            </label>
-          </div>
+          <label className="relative block w-full lg:max-w-xs">
+            <span className="sr-only">Search games</span>
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              <circle cx="11" cy="11" r="7" />
+              <path d="m20 20-3.5-3.5" />
+            </svg>
+            <input
+              type="text"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder="Search opponent, result, color, or time control"
+              className="w-full rounded-md border border-zinc-700 bg-zinx-950 py02 pl-9 pr-3 text-sm text-white placeholder:text-zinc-600 focus:border-blue-500 focus:ring-1 focus:ring-blue-500"
+            />
+          </label>
         </div>
         {loading ? (
-          <Card className="p-6">
-            <p className="text-slate-300">Loading games...</p>
-          </Card>
+          <p className="py-8 text-center text-sm text-zinc-500">Loading games...</p>
         ) : null}
 
         {error ? (
-          <Card className="border-rose-400/40 bg-rose-500/10 p-6">
-            <p className="text-rose-200">{error}</p>
+          <Card className="border-rose-900 bg-rose-950 p-6">
+            <p className="text-sm text-rose-300">{error}</p>
           </Card>
         ) : null}
 
@@ -486,20 +475,20 @@ export default function DashboardPage() {
 
                     <div className="space-y-2">
                       <div className="flex flex-wrap items-center gap-2">
-                        <p className="text-lg font-semibold text-white">
+                        <p className="font-medium text-white">
                           vs {game.opponent_name || 'Unknown Opponent'}
                         </p>
                         <StatusPill result={game.result} />
                         <ColorBadge color={game.color} />
                         <TimeControlBadge timeControl={game.time_control} />
                       </div>
-                      <p className="text-sm text-slate-300">
+                      <p className="text-xs text-zinc-500">
                         {formatDate(game.date)}
                       </p>
                   </div>
                 </div>
 
-                <Button as={Link} to={`/analysis/${game.public_id}`} className="md:min-w-36">
+                <Button as={Link} to={`/analysis/${game.public_id}`} className="lg:min-w-32" variant={game.analysed ? 'secondary':'primary'}>
                    {game.analysed ? "Open Analysis" : "Analyse Game"}
                 </Button>
               </Card>
@@ -520,7 +509,7 @@ export default function DashboardPage() {
       >
         <form className="space-y-4" onSubmit={handleAnalyseSubmit}>
           <div className="space-y-2">
-            <label htmlFor="pgn" className="text-sm font-semibold text-slate-200">
+            <label htmlFor="pgn" className="block text-sm font-medium text-zinc-300">
               Paste PGN
             </label>
             <textarea
@@ -530,15 +519,17 @@ export default function DashboardPage() {
               onChange={updateAnalysisField}
               rows={7}
               placeholder="1. e4 e5 2. Nf3 Nc6 ..."
-              className="w-full rounded-lg border border-white/15 bg-night-900/60 px-3 py-2 text-sm text-white placeholder:text-slate-400 focus:border-ocean-400 focus:outline-none focus:ring-2 focus:ring-ocean-500/40"
+              className="w-full rounded-lg border border-zinc-700 bg-zinc-950 px-3 py-2 text-sm text-white placeholder:text-slate-400 font-mono focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500"
               disabled={isAnalyzing}
             />
           </div>
 
-          <p className="text-center text-xs uppercase tracking-[0.2em] text-slate-400">or</p>
+          <div className='flex items-center gap-3'>
+            <span className='h-px flex-1 bg-zinc-800' /><span className='text-xs text-zinc-500'>or</span><span className='h-px flex-1 bg-zinc-800' />
+          </div>
 
           <div className="space-y-2">
-            <label htmlFor="lichessUrl" className="text-sm font-semibold text-slate-200">
+            <label htmlFor="lichessUrl" className="block text-sm font-medium text-zinc-300">
               Lichess URL
             </label>
             <input
@@ -548,14 +539,14 @@ export default function DashboardPage() {
               value={analysisForm.lichessUrl}
               onChange={updateAnalysisField}
               placeholder="https://lichess.org/xxxxxxxx"
-              className="w-full rounded-lg border border-white/15 bg-night-900/60 px-3 py-2 text-sm text-white placeholder:text-slate-400 focus:border-ocean-400 focus:outline-none focus:ring-2 focus:ring-ocean-500/40"
+              className="w-full rounded-lg border border-zinc-700 bg-zinc-950 px-3 py-2 text-sm text-white placeholder:text-slate-400 focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500"
               disabled={isAnalyzing}
             />
           </div>
 
           <div className="space-y-2">
-            <p className="text-sm font-semibold text-slate-200">Your side</p>
-            <div className="grid grid-cols-2 gap-2 rounded-xl border border-white/10 bg-white/[0.03] p-1">
+            <p className="block text-sm font-medium text-zinc-300">Your side</p>
+            <div className="grid grid-cols-2 gap-1 rounded-md border border-zinc-800 bg-zinc-950 p-1">
               <button
                 type="button"
                 onClick={() =>
@@ -564,10 +555,10 @@ export default function DashboardPage() {
                     color: 'white',
                   }))
                 }
-                className={`rounded-lg px-3 py-2 text-sm font-semibold transition ${
+                className={`rounded px-3 py-2 text-sm font-medium transition ${
                   analysisForm.color === 'white'
-                    ? 'bg-ocean-500/25 text-ocean-100 ring-1 ring-ocean-300/40'
-                    : 'text-slate-300 hover:bg-white/5 hover:text-white'
+                    ? 'bg-zinc-100 text-zinc-900 ring-1 ring-ocean-300/40'
+                    : 'text-zinc-400 hover:bg-zinc-900 hover:text-zinc-200'
                 }`}
                 disabled={isAnalyzing}
               >
@@ -583,8 +574,8 @@ export default function DashboardPage() {
                 }
                 className={`rounded-lg px-3 py-2 text-sm font-semibold transition ${
                   analysisForm.color === 'black'
-                    ? 'bg-slate-100 text-slate-950 ring-1 ring-slate-200/60'
-                    : 'text-slate-300 hover:bg-white/5 hover:text-white'
+                    ? 'bg-zinc-800 text-zinc-100 ring-1 ring-inset ring-zinc-600'
+                    : 'text-zinc-400 hover:bg-zinc-900 hover:text-zinc-200'
                 }`}
                 disabled={isAnalyzing}
               >
@@ -594,24 +585,18 @@ export default function DashboardPage() {
           </div>
 
           {analysisError ? (
-            <p className="rounded-md border border-rose-400/40 bg-rose-500/10 px-3 py-2 text-sm text-rose-200">
+            <p className="rounded-md border border-rose-900 bg-rose-950 px-3 py-2 text-sm text-rose-300">
               {analysisError}
             </p>
           ) : null}
 
           {isSubmittingAnalysis ? (
             <div className="space-y-2">
-              <div className="h-2 w-full overflow-hidden rounded-full bg-white/10">
-                <div
-                  className="h-full rounded-full bg-gradient-to-r from-ocean-500 to-ocean-300 transition-all"
-                  style={{ width: `${analysisProgress}%` }}
-                />
-              </div>
-              <p className="text-xs text-slate-300">Analyzing game... {analysisProgress}%</p>
+              <p className="text-xs text-slate-300">Starting analysis...</p>
             </div>
           ) : null}
 
-          <div className="flex justify-end gap-2">
+          <div className="flex justify-end gap-2 border-t boerder-zinc-800 pt-4">
             <Button
               variant="ghost"
               type="button"

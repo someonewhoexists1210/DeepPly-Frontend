@@ -64,10 +64,10 @@ export default function LoginPage() {
   }
 
   return (
-    <section className="mx-auto max-w-md">
-      <Card className="p-8">
-        <div className="mb-6 space-y-2 text-center">
-          <h1 className="text-3xl font-bold text-white">Login to Deepply</h1>
+    <section className="mx-auto max-w-sm py-12">
+      <Card className="p-7">
+        <div className="mb-6 space-y-2">
+          <h1 className="text-xl font-semibold text-white">Login to Deepply</h1>
         </div>
 
         <form className="space-y-4" onSubmit={handleSubmit} noValidate>
@@ -92,7 +92,7 @@ export default function LoginPage() {
           />
 
           {errors.generic ? (
-            <p className="rounded-md border border-rose-400/40 bg-rose-500/10 px-3 py-2 text-sm text-rose-200">
+            <p className="rounded-md border border-rose-900 bg-rose-950 px-3 py-2 text-sm text-rose-300">
               {errors.generic}
             </p>
           ) : null}
@@ -100,18 +100,11 @@ export default function LoginPage() {
           <Button className="w-full" type="submit" disabled={isSubmitting}>
             {isSubmitting ? 'Signing in...' : 'Sign In'}
           </Button>
-
-          <p className="text-center text-xs text-slate-400">
-            <Link to='/register' className='text-blue-400 hover:text-ocean-200'>
-              Don't have an account? Register here.
-            </Link>
-          </p>
         </form>
 
-        <div className="mt-6 text-center text-sm text-slate-300">
-          <Link to="/" className="text-ocean-300 hover:text-ocean-200">
-            Back to Home
-          </Link>
+        <div className="mt-6 flex flex-col items-center text-sm justify-between gap-2 border-t border-zinc-800 pt-4">
+          <Link to='/register' className='text-blue-400 hover:text-blue-300'>Don't have an account? Register here.</Link>
+          <Link to="/" className="text-zinc-500 hover:text-zinc-300">Back to Home</Link>
         </div>
       </Card>
     </section>

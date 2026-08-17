@@ -78,11 +78,11 @@ export default function RegisterPage() {
   }
 
   return (
-    <section className="mx-auto max-w-md">
-      <Card className="p-8">
-        <div className="mb-6 space-y-2 text-center">
-          <h1 className="text-3xl font-bold text-white">Create your Deepply account</h1>
-          <p className="text-sm text-slate-300">
+    <section className="mx-auto max-w-sm py-12">
+      <Card className="p-7">
+        <div className="mb-6 space-y-1 text-center">
+          <h1 className="text-xl font-semibold text-white">Create your Deepply account</h1>
+          <p className="text-sm text-zinc-400">
             Join Deepply to analyze games and track your chess improvement.
           </p>
         </div>
@@ -129,7 +129,7 @@ export default function RegisterPage() {
           />
 
           {errors.generic ? (
-            <p className="rounded-md border border-rose-400/40 bg-rose-500/10 px-3 py-2 text-sm text-rose-200">
+            <p className="rounded-md border border-rose-900 bg-rose-950 px-3 py-2 text-sm text-rose-300">
               {errors.generic}
             </p>
           ) : null}
@@ -139,8 +139,8 @@ export default function RegisterPage() {
           </Button>
         </form>
 
-        <div className="mt-6 text-center text-sm text-slate-300">
-          <Link to="/login" className="text-ocean-300 hover:text-ocean-200">
+        <div className="mt-6 text-center text-sm text-zinc-400 botder-t border-zinc-800 pt-4">
+          <Link to="/login" className="text-blue-400 hover:text-blue-300">
             Already have an account? Sign in
           </Link>
         </div>

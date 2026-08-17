@@ -7,27 +7,27 @@ export default function Toast({ title, message, type = "info" }) {
   if (!visible) return null;
 
   const baseStyle =
-    "fixed bottom-5 right-5 max-w-sm w-full px-4 py-3 rounded-lg shadow-lg flex gap-3 z-50";
+    "fixed bottom-5 right-5 max-w-sm w-full px-4 py-3 rounded-md shadow-lg flex gap-3 z-50 border border-1-2 bg-zinc-900 shadow-black/40";
 
   const themes = {
-    info: "bg-blue-900/90 text-blue-100 border border-blue-700",
-    success: "bg-emerald-900/90 text-emerald-100 border border-emerald-700",
-    error: "bg-rose-900/90 text-rose-100 border border-rose-700",
-    warning: "bg-amber-900/90 text-amber-100 border border-amber-700",
+    info: "border-1-blue-500",
+    success: "border-1-emerald-500",
+    error: "border-1-rose-500",
+    warning: "border-1-amber-500",
   };
 
   return (
     <div className={`${baseStyle} ${themes[type]}`}>
       <div className="flex-1">
         {title && (
-          <div className="font-semibold text-sm mb-1">{title}</div>
+          <div className="font-medium text-zinc-100 text-sm mb-0.5">{title}</div>
         )}
-        <div className="text-sm opacity-90">{message}</div>
+        <div className="text-sm text-zinc-400">{message}</div>
       </div>
 
       <button
         onClick={() => setVisible(false)}
-        className="text-blue-300 hover:text-white transition text-sm"
+        className="self-start text-zinc-500 hover:text-zinc-200 transition-colors"
       >
         ✕
       </button>

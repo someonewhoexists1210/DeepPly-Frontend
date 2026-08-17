@@ -13,7 +13,7 @@ export default function Modal({
     <div className="fixed inset-0 z-40 flex items-center justify-center p-4">
       <button
         type="button"
-        className="absolute inset-0 bg-night-950/80 backdrop-blur-sm"
+        className="absolute inset-0 bg-black/70"
         onClick={() => {
           if (!disableClose) {
             onClose()
@@ -23,13 +23,13 @@ export default function Modal({
       />
 
       <div className="panel relative z-10 w-full max-w-2xl p-6">
-        <div className="mb-4 flex items-center justify-between gap-4">
-          <h3 className="text-xl font-bold text-white">{title}</h3>
+        <div className="mb-5 flex items-center justify-between gap-4">
+          <h3 className="text-lg font-semibold text-white">{title}</h3>
           <button
             type="button"
             onClick={onClose}
             disabled={disableClose}
-            className="rounded-md p-2 text-slate-400 transition hover:bg-white/10 hover:text-white disabled:cursor-not-allowed disabled:opacity-40"
+            className="rounded-md p-1.5 text-zinc-500 transition-colors hover:bg-zinc-800 hover:text-zinc-200 disabled:cursor-not-allowed disabled:opacity-40"
           >
             ✕
           </button>

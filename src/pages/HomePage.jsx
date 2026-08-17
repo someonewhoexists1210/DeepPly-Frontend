@@ -1,21 +1,20 @@
 import { Link } from 'react-router-dom'
 import useAuth from '../hooks/useAuth'
 import Button from '../components/ui/Button'
-import Card from '../components/ui/Card'
+// import Card from '../components/ui/Card'
 
 
 export default function HomePage() {
   const { isAuthed } = useAuth()
 
   return (
-    <div className="space-y-12">
-      <section className="panel overflow-hidden p-8 md:p-12">
-        <div className="grid gap-10 lg:grid-cols-[1.2fr_1fr] lg:items-center">
+    <div className="mx-auto max-w-4xl py-12 md:py-20">
+      <section className="grid gap-12 lg:grid-cols-[1.15fr_1fr] lg:items-start border-b border-white-800 pb-12 lg:pb-20">
           <div className="space-y-6">
-            <h1 className="text-4xl font-extrabold leading-tight text-white md:text-5xl lg:text-6xl">
+            <h1 className="text-3xl font-semibold leading-tight tracking-tight text-white md:text-4xl">
               DeepPly turns game history into strategic clarity.
             </h1>
-            <p className="max-w-xl text-base text-slate-300 md:text-lg">
+            <p className="text-base leading-relaxed text-zinc-400">
               Analyze each game with intent-focused feedback, move-by-move board
               navigation, and insights that connect tactics to long-term plans.
             </p>
@@ -27,24 +26,22 @@ export default function HomePage() {
             </div>
           </div>
 
-          <div className="panel-soft relative p-6">
-            <div className="absolute -right-10 -top-10 h-36 w-36 rounded-full bg-ocean-500/25 blur-3xl" />
-            <p className="mb-4 text-xs uppercase tracking-[0.2em] text-slate-400">
-              What Deepply Does
+          <div className="panel p-5">
+            <p className="label mb-3">
+              What DeepPly Does
             </p>
-            <ul className="space-y-4">
-              <li className="rounded-lg border border-white/10 bg-white/[0.03] p-4 text-sm text-slate-200">
+            <ul className="divide-y divide-zinc-800 text-sm text-zinc-300">
+              <li className="py-3">
                 Converts PGN into interactive replay and positional context.
               </li>
-              <li className="rounded-lg border border-white/10 bg-white/[0.03] p-4 text-sm text-slate-200">
+              <li className="py-3">
                 Shows strategic inflection points where evaluation shifts.
               </li>
-              <li className="rounded-lg border border-white/10 bg-white/[0.03] p-4 text-sm text-slate-200">
+              <li className="py-3">
                 Highlights intent mismatch between candidate moves and game plans.
               </li>
             </ul>
           </div>
-        </div>
       </section>
     </div>
   )

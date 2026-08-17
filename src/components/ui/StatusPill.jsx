@@ -1,7 +1,7 @@
 const styles = {
-  win: 'bg-emerald-500/20 text-emerald-300 border-emerald-300/35',
-  draw: 'bg-amber-500/20 text-amber-300 border-amber-300/35',
-  loss: 'bg-rose-500/20 text-rose-300 border-rose-300/35',
+  win: 'bg-emerald-950 text-emerald-400 border-emerald-900',
+  draw: 'bg-zinc-800 text-zinc-300 border-zinc-700',
+  loss: 'bg-rose-950 text-rose-400 border-rose-900',
 }
 
 export default function StatusPill({ result }) {
@@ -27,7 +27,7 @@ export default function StatusPill({ result }) {
 
   return (
     <span
-      className={`inline-flex items-center rounded-full border px-2.5 py-1 text-xs font-semibold uppercase tracking-wide ${className}`}
+      className={`inline-flex items-center rounded-md border px-2 py-0.5 text-xs font-medium uppercase tracking-wide ${className}`}
     >
       {normalized.charAt(0).toUpperCase() + normalized.slice(1)}
     </span>

@@ -98,39 +98,41 @@ export default function ProfilePage() {
   if (!user) {
     return (
       <Card>
-        <p className="text-slate-300">Loading profile...</p>
+        <p className="text-sm text-zinc-400">Loading profile...</p>
       </Card>
     )
   }
 
   return (
     <div className="space-y-6">
-      <section className="panel p-6 md:p-8">
-        <h1 className="text-3xl font-bold text-white">Profile</h1>
-        <p className="mt-2 text-slate-300">
+      <div>
+        <h1 className="text-2xl font-semibold text-white">Profile</h1>
+        <p className="mt-1 text-sm text-zinc-400">
           Manage account links, username, and identity settings.
         </p>
-      </section>
+      </div>
 
       <section className="grid gap-4 lg:grid-cols-2">
-        <Card className="space-y-4 p-6">
-          <h2 className="text-xl font-bold text-white">Account Details</h2>
+        <Card className="space-y-4 p-5">
+          <h2 className="mb-4 text-base font-bold text-white">Account Details</h2>
           <div className="space-y-1 text-sm text-slate-300">
-            <p>
-              <span className="text-slate-400">Created:</span> {formatDate(user.date_joined)}
-            </p>
-            <p>
-              <span className="text-slate-400">Current username:</span> {user.username}
-            </p>
+            <dl className="divide-y divide-zinc-800">
+              <dt className="text-zinc-500">Created:</dt>
+              <dd className="text-zinc-200">{formatDate(user.date_joined)}</dd>
+            </dl>
+            <dl>
+              <dt className="text-zinc-500">Current username:</dt>
+              <dd className="text-zinc-200">{user.username}</dd>
+            </dl>
           </div>
         </Card>
 
-        <Card className="space-y-4 p-6">
-          <h2 className="text-xl font-bold text-white">Connected Accounts</h2>
+        <Card className="space-y-4 p-5">
+          <h2 className="mb-4 text-base font-bold text-white">Connected Accounts</h2>
 
           {user.lichessUsername == null ? (
             <div className="panel-soft p-4">
-              <p className="text-sm text-slate-300">Connect your Lichess account to import games automatically.</p>
+              <p className="text-sm text-zinc-400">Connect your Lichess account to import games automatically.</p>
               <Button
                 type="button"
                 variant="secondary"
@@ -142,27 +144,27 @@ export default function ProfilePage() {
               </Button>
             </div>
           ) : (
-            <div className="panel-soft p-4 text-sm text-slate-200">
-              Lichess connected as {user.lichessUsername}
+            <div className="panel-soft flex items-center justify-between p-4 text-sm">
+              <span className="text-zinc-500">Lichess</span> connected as <span className="text-zinc-200">{user.lichessUsername}</span>
             </div>
           )}
 
           {user.chessComUsername == null ? (
             <div className="panel-soft space-y-3 p-4">
-              <p className="text-sm text-slate-300">Link your Chess.com username for cross-platform analysis history.</p>
+              <p className="text-sm text-zinc-400">Link your Chess.com username for cross-platform analysis history.</p>
               <div className="flex flex-col gap-2 sm:flex-row">
                 <input
                   type="text"
                   value={chessComDraft}
                   onChange={(event) => setChessComDraft(event.target.value)}
                   placeholder="Chess.com username"
-                  className="w-full rounded-lg border border-white/15 bg-night-900/60 px-3 py-2 text-sm text-white placeholder:text-slate-400 focus:border-ocean-400 focus:outline-none focus:ring-2 focus:ring-ocean-500/40"
+                  className="w-full rounded-md border border-zinc-700 bg-zinc-950 px-3 py-2 text-sm text-zinc-100 placeholder:text-zinc-600 focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500"
                   disabled={isBusy}
                 />
                 <Button
                   type="button"
                   variant="secondary"
-                  className="sm:min-w-32"
+                  className="sm:w-24"
                   onClick={handleChessComConnect}
                   disabled={isBusy}
                 >
@@ -171,21 +173,21 @@ export default function ProfilePage() {
               </div>
             </div>
           ) : (
-            <div className="panel-soft p-4 text-sm text-slate-200">
-              Chess.com linked as {user.chessComUsername}
+            <div className="panel-soft flex items-center justify-between p-4 text-sm">
+              <span className='text-zinc-500'>Chess.com</span> linked as <span className='text-zinc-200'>{user.chessComUsername}</span>
             </div>
           )}
         </Card>
       </section>
 
       {status ? (
-        <p className="rounded-lg border border-emerald-400/30 bg-emerald-500/10 px-4 py-3 text-sm text-emerald-200">
+        <p className="rounded-lg border border-emerald-900 bg-emerald-950 px-4 py-3 text-sm text-emerald-300">
           {status}
         </p>
       ) : null}
 
       {error ? (
-        <p className="rounded-lg border border-rose-400/40 bg-rose-500/10 px-4 py-3 text-sm text-rose-200">
+        <p className="rounded-lg border border-rose-900 bg-rose-950 px-4 py-3 text-sm text-rose-300">
           {error}
         </p>
       ) : null}
