@@ -261,7 +261,7 @@ export default function AnalysisPage() {
       <div className="border-b border-zinc-800 pb-4 flex flex-wrap items-center justify-between gap-3">
         <div>
           <h1 className="mt-1 text-sm text-slate-300">
-            vs {game.opponent}
+            vs {game.opponent_name}
           </h1>
           <p className='text-sm text-zinc-500'>
             {formatDate(game.date)}
